@@ -43,7 +43,6 @@ p {
 
 table {
   border-collapse: collapse;
-  margin: 1rem 0;
 }
 
 th, td,
@@ -108,15 +107,13 @@ ul > li::before {
 }
 .duxtable .duxtable-header {
   display: flex;
-  align-content: center;
+  margin-bottom: 1.2rem;
 }
 .duxtable .duxtable-header .duxtable-title {
-  display: inline-block;
   margin-right: 1.5rem;
 }
 .duxtable .duxtable-header button.duxtable-collapse-button {
   color: #ebebeb;
-  display: inline-block;
 }
 .duxtable .duxtable-header button.duxtable-collapse-button:hover {
   cursor: pointer;

@@ -54,7 +54,6 @@ p {
 
 table {
   border-collapse: collapse;
-  margin: 1rem 0;
 }
 
 th, td,
@@ -122,16 +121,14 @@ ul {
 
   .duxtable-header {
     display: flex;
-    align-content: center;
+    margin-bottom: 1.2rem;
 
     .duxtable-title {
-      display: inline-block;
       margin-right: 1.5rem;
     }
 
     button.duxtable-collapse-button {
       color: $foreground;
-      display: inline-block;
 
       &:hover {
         cursor: pointer;

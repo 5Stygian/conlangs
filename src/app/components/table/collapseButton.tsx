@@ -18,12 +18,14 @@ export default function CollapseButton(props: CollapseButtonProps) {
       props.isCollapsed         ?
         e.style.display = ""    :
         e.style.display = "none";
-      
+
       props.setCollapsed((it): boolean => !it);
     }
   }
 
   return (
-    <button onClick={handleCollapse} className="duxtable-collapse-button">{buttonText}</button>
+    <button onClick={handleCollapse} className="duxtable-collapse-button">
+      {buttonText}
+    </button>
   );
 }

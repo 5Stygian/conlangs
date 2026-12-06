@@ -13,11 +13,14 @@ export interface TableProps {
     level: HeaderLevel,
     title: string
   };
+  collapse?: "all" | "head" | "body"
 }
 
 export default function Table(props: TableProps) {
   const [isCollapsed, setCollapsed] = useState<boolean>(false);
   const [tid, setTid] = useState<string>("");
+  const [thid, setThid] = useState<string>("");
+  const [tbid, setTbid] = useState<string>("");
 
   const headers: Array<JSX.Element> = [];
   const content: Record<string, Array<JSX.Element>> = {};
@@ -67,7 +70,11 @@ export default function Table(props: TableProps) {
     }
   }
 
-  useEffect((): void => setTid(`duxtable-${crypto.randomUUID()}`), []);
+  useEffect((): void => {
+    setTid(`duxtable-${crypto.randomUUID()}`);
+    setThid(`duxtable-head-${crypto.randomUUID()}`);
+    setTbid(`duxtable-body-${crypto.randomUUID()}`);
+  }, []);
 
   return (
     <div className="duxtable">
@@ -76,11 +83,27 @@ export default function Table(props: TableProps) {
         <CollapseButton
           isCollapsed={isCollapsed}
           setCollapsed={setCollapsed}
-          eid={tid}
+          eid={((): string => {
+            let out: string = tid;
+
+            switch (props.collapse) {
+              case "all": 
+                out = tid;
+                break;
+              case "head": 
+                out = thid;
+                break;
+              case "body": 
+                out = tbid;
+                break;
+            }
+
+            return out;
+          })()}
         />
       </div>
-      <table id={tid}>
-        <tbody>
+      <table id={tid} className="duxtable-table">
+        <thead id={thid}>
           <tr>
             {
               headers.map((it) => {
@@ -88,6 +111,8 @@ export default function Table(props: TableProps) {
               })
             }
           </tr>
+        </thead>
+        <tbody id={tbid}>
           {
             ((): Array<JSX.Element> => {
               const state: Array<JSX.Element> = [];
