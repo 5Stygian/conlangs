@@ -29,11 +29,10 @@ export default function Table(props: TableProps) {
     let row: number = 0;
 
     for (const it of props.content) {
-      if ((headers.length * props.content.length - idx) % headers.length === 0)
+      if ((headers.length * props.content.length - idx) % headers.length === 0) {
         row++;
-
-      if (content[row] === undefined)
         content[row] = [];
+      }
 
       if (content[row].length === 0 && props.firstColumnHeader) {
         content[row].push(<th key={idx}>{it}</th>);

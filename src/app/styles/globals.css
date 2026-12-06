@@ -22,7 +22,7 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: #ffffff;
+  color: #ebebeb;
   background: #181818;
   font-family: "Times New Roman", Times, serif, monospace;
   -webkit-font-smoothing: antialiased;
@@ -54,7 +54,7 @@ table th, table td {
 }
 table th:hover, table td:hover {
   transition: all 0.6s cubic-bezier(0.06, 0.98, 0.41, 0.93);
-  filter: brightness(115%) saturate(110%) hue-rotate(-15deg);
+  filter: brightness(145%) saturate(110%) hue-rotate(-15deg);
 }
 table th {
   background-color: #343434;
