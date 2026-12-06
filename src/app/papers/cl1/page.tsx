@@ -12,9 +12,9 @@ export default function Page() {
         }}
         headers={[                       "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
         content={["Nasal"              , "m"       , ""      , "n"       , ""       , "",
-                  "Plosive"            , "p   b"   , ""      , "t   d"   , ""       , "k",
-                  "Affricate"          , ""        , ""      , ""        , "ʨ   ʥ"  , "",
-                  "Fricative"          , "ɸ   β"   , ""      , "s   z"   , "ɕ   ʑ"  , "",
+                  "Plosive"            , "p\tb"    , ""      , "t\td"    , ""       , "k",
+                  "Affricate"          , ""        , ""      , ""        , "ʨ\tʥ"   , "",
+                  "Fricative"          , "ɸ\tβ"    , ""      , "s\tz"    , "ɕ\tʑ"   , "",
                   "Approximant"        , ""        , "w"     , "ɹ"       , "j"      , "",
                   "Lateral Approximant", ""        , ""      , "l̪"       , ""       , "",
                   "Trill"              , ""        , ""      , "r"       , ""       , "",
@@ -47,6 +47,15 @@ export default function Page() {
                   "/l̪/", "l",
                   "/r/", "rr"
         ]}
+      />
+      <Table
+        firstColumnIsHeader={true}
+        title={{
+          level: 1,
+          title: "Vowels"
+        }}
+        headers={[]}
+        content={[]}
       />
     </Content>
   );

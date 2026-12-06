@@ -47,7 +47,7 @@ table {
 }
 
 th, td,
-button.collapseButton {
+button.duxtable-collapse-button {
   padding: 4px 10px;
   border: 2px solid #4d4d4d;
   text-align: center;
@@ -55,20 +55,13 @@ button.collapseButton {
   transition: all 0.6s cubic-bezier(0.06, 0.98, 0.41, 0.93);
 }
 th:hover, td:hover,
-button.collapseButton:hover {
+button.duxtable-collapse-button:hover {
   transition: all 0.6s cubic-bezier(0.06, 0.98, 0.41, 0.93);
   filter: brightness(145%) saturate(110%) hue-rotate(-15deg);
 }
 
-button.collapseButton {
-  color: #ebebeb;
-}
-button.collapseButton:hover {
-  cursor: pointer;
-}
-
 th,
-button.collapseButton {
+button.duxtable-collapse-button {
   background-color: #343434;
 }
 
@@ -106,8 +99,27 @@ ul > li::before {
   width: fit-content;
   display: inline-block;
 }
-#topbar #toHome {
+#topbar #to-home {
   font-size: 2rem;
+}
+
+.duxtable {
+  margin: 1.2rem 0;
+}
+.duxtable .duxtable-header {
+  display: flex;
+  align-content: center;
+}
+.duxtable .duxtable-header .duxtable-title {
+  display: inline-block;
+  margin-right: 1.5rem;
+}
+.duxtable .duxtable-header button.duxtable-collapse-button {
+  color: #ebebeb;
+  display: inline-block;
+}
+.duxtable .duxtable-header button.duxtable-collapse-button:hover {
+  cursor: pointer;
 }
 
 /*# sourceMappingURL=globals.css.map */

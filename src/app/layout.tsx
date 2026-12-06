@@ -13,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <nav id="topbar">
-          <Link href="/" id="toHome">
+          <Link href="/" id="to-home">
             <span>Conlangs</span>
           </Link>
         </nav>

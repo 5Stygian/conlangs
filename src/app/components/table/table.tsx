@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { JSX } from "react/jsx-runtime";
 import CollapseButton from "./collapseButton";
-import HeaderOfLevel, { HeaderLevel } from "./header";
+import HeaderOfLevel, { HeaderLevel } from "../misc/header";
 
 export interface TableProps {
   headers: Array<string>;
@@ -22,7 +22,15 @@ export default function Table(props: TableProps) {
   const headers: Array<JSX.Element> = [];
   const content: Record<string, Array<JSX.Element>> = {};
   const displayTitle: JSX.Element = props.title ?
-    HeaderOfLevel(props.title.level, props.title.title) :
+    ((): JSX.Element => {
+      return HeaderOfLevel({
+        level: props.title.level,
+        content: props.title.title,
+        properties: {
+          className: "duxtable-title"
+        }
+      });
+    })() :
     <></>;
 
   {
@@ -62,13 +70,15 @@ export default function Table(props: TableProps) {
   useEffect((): void => setTid(`duxtable-${crypto.randomUUID()}`), []);
 
   return (
-    <>
-      {displayTitle}
-      <CollapseButton
-        isCollapsed={isCollapsed}
-        setCollapsed={setCollapsed}
-        eid={tid}
-      />
+    <div className="duxtable">
+      <div className="duxtable-header">
+        {displayTitle}
+        <CollapseButton
+          isCollapsed={isCollapsed}
+          setCollapsed={setCollapsed}
+          eid={tid}
+        />
+      </div>
       <table id={tid}>
         <tbody>
           <tr>
@@ -101,6 +111,6 @@ export default function Table(props: TableProps) {
           }
         </tbody>
       </table>
-    </>
+    </div>
   );
 }

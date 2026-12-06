@@ -58,7 +58,7 @@ table {
 }
 
 th, td,
-button.collapseButton {
+button.duxtable-collapse-button {
   padding: 4px 10px;
   border: 2px solid #4d4d4d;
   text-align: center;
@@ -71,16 +71,8 @@ button.collapseButton {
   }
 }
 
-button.collapseButton {
-  color: $foreground;
-
-  &:hover {
-    cursor: pointer;
-  }
-}
-
 th,
-button.collapseButton {
+button.duxtable-collapse-button {
   background-color: #343434;
 }
 
@@ -120,7 +112,30 @@ ul {
     display: inline-block;
   }
 
-  #toHome {
+  #to-home {
     font-size: 2rem;
+  }
+}
+
+.duxtable {
+  margin: 1.2rem 0;
+
+  .duxtable-header {
+    display: flex;
+    align-content: center;
+
+    .duxtable-title {
+      display: inline-block;
+      margin-right: 1.5rem;
+    }
+
+    button.duxtable-collapse-button {
+      color: $foreground;
+      display: inline-block;
+
+      &:hover {
+        cursor: pointer;
+      }
+    }
   }
 }

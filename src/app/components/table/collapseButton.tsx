@@ -24,6 +24,6 @@ export default function CollapseButton(props: CollapseButtonProps) {
   }
 
   return (
-    <button onClick={handleCollapse} className="collapseButton">{buttonText}</button>
+    <button onClick={handleCollapse} className="duxtable-collapse-button">{buttonText}</button>
   );
 }
