@@ -6,15 +6,15 @@ export default function Page() {
     <Content>
       <h1>Consonants</h1>
       <Table 
-        firstColumnHeader={true}
-        headers={[                     "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
-        content={["Nasal"              , "m"     , ""      , "n"       , ""       , "",
-                  "Plosive"            , "p   b" , ""      , "t   d"   , ""       , "k",
-                  "Affricate"          , ""      , ""      , ""        , "ʨ   ʥ"  , "",
-                  "Fricative"          , "ɸ   β" , ""      , "s   z"   , "ɕ   ʑ"  , "",
-                  "Approximant"        , ""      , "w"     , "ɹ"       , "j"      , "",
-                  "Lateral Approximant", ""      , ""      , "l̪"       , ""       , "",
-                  "Trill"              , ""      , ""      , "r"       , ""       , "",
+        firstColumnIsHeader={true}
+        headers={[                       "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
+        content={["Nasal"              , "m"       , ""      , "n"       , ""       , "",
+                  "Plosive"            , "p   b"   , ""      , "t   d"   , ""       , "k",
+                  "Affricate"          , ""        , ""      , ""        , "ʨ   ʥ"  , "",
+                  "Fricative"          , "ɸ   β"   , ""      , "s   z"   , "ɕ   ʑ"  , "",
+                  "Approximant"        , ""        , "w"     , "ɹ"       , "j"      , "",
+                  "Lateral Approximant", ""        , ""      , "l̪"       , ""       , "",
+                  "Trill"              , ""        , ""      , "r"       , ""       , "",
         ]}
       />
       <h2>Romanizations</h2>

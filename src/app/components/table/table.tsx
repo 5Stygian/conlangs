@@ -3,7 +3,7 @@ import { JSX } from "react/jsx-runtime";
 export interface TableProps {
   headers: Array<string>;
   content: Array<string>;
-  firstColumnHeader?: boolean;
+  firstColumnIsHeader?: boolean;
 }
 
 export default function Table(props: TableProps) {
@@ -13,7 +13,7 @@ export default function Table(props: TableProps) {
   {
     let idx: number = 0;
 
-    if (props.firstColumnHeader) {
+    if (props.firstColumnIsHeader) {
       headers.push(<th key={idx}></th>);
       idx++;
     }
@@ -34,7 +34,7 @@ export default function Table(props: TableProps) {
         content[row] = [];
       }
 
-      if (content[row].length === 0 && props.firstColumnHeader) {
+      if (content[row].length === 0 && props.firstColumnIsHeader) {
         content[row].push(<th key={idx}>{it}</th>);
       } else {
         content[row].push(<td key={idx}>{it}</td>);
