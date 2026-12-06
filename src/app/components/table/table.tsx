@@ -1,14 +1,29 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { JSX } from "react/jsx-runtime";
+import CollapseButton from "./collapseButton";
+import HeaderOfLevel, { HeaderLevel } from "./header";
 
 export interface TableProps {
   headers: Array<string>;
   content: Array<string>;
   firstColumnIsHeader?: boolean;
+  title?: {
+    level: HeaderLevel,
+    title: string
+  };
 }
 
 export default function Table(props: TableProps) {
+  const [isCollapsed, setCollapsed] = useState<boolean>(false);
+  const [tid, setTid] = useState<string>("");
+
   const headers: Array<JSX.Element> = [];
   const content: Record<string, Array<JSX.Element>> = {};
+  const displayTitle: JSX.Element = props.title ?
+    HeaderOfLevel(props.title.level, props.title.title) :
+    <></>;
 
   {
     let idx: number = 0;
@@ -44,38 +59,49 @@ export default function Table(props: TableProps) {
     }
   }
 
-  return (
-    <table>
-      <tbody>
-        <tr>
-          {
-            headers.map((it) => {
-              return it;
-            })
-          }
-        </tr>
-        {
-          ((): Array<JSX.Element> => {
-            const state: Array<JSX.Element> = [];
-            let idx: number = 0;
+  useEffect((): void => setTid(`duxtable-${crypto.randomUUID()}`), []);
 
-            for (const row of Object.values(content)) {
-              state.push(
-                <tr key={idx}>
-                  {
-                    row.map((it) => {
-                      return it;
-                    })
-                  }
-                </tr>
-              );
-              idx++;
+  return (
+    <>
+      {displayTitle}
+      <CollapseButton
+        isCollapsed={isCollapsed}
+        setCollapsed={setCollapsed}
+        eid={tid}
+        title={props.title?.title}
+      />
+      <table id={tid}>
+        <tbody>
+          <tr>
+            {
+              headers.map((it) => {
+                return it;
+              })
             }
-            
-            return state.flat();
-          })()
-        }
-      </tbody>
-    </table>
+          </tr>
+          {
+            ((): Array<JSX.Element> => {
+              const state: Array<JSX.Element> = [];
+              let idx: number = 0;
+
+              for (const row of Object.values(content)) {
+                state.push(
+                  <tr key={idx}>
+                    {
+                      row.map((it) => {
+                        return it;
+                      })
+                    }
+                  </tr>
+                );
+                idx++;
+              }
+              
+              return state.flat();
+            })()
+          }
+        </tbody>
+      </table>
+    </>
   );
 }

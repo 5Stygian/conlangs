@@ -4,9 +4,12 @@ import Table from "@/app/components/table/table";
 export default function Page() {
   return (
     <Content>
-      <h1>Consonants</h1>
       <Table 
         firstColumnIsHeader={true}
+        title={{
+          level: 1,
+          title: "Consonants"
+        }}
         headers={[                       "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
         content={["Nasal"              , "m"       , ""      , "n"       , ""       , "",
                   "Plosive"            , "p   b"   , ""      , "t   d"   , ""       , "k",
@@ -17,8 +20,11 @@ export default function Page() {
                   "Trill"              , ""        , ""      , "r"       , ""       , "",
         ]}
       />
-      <h2>Romanizations</h2>
       <Table
+        title={{
+          level: 2,
+          title: "Romanizations"
+        }}
         headers={["IPA", "Romanization"]}
         content={["/m/", "m",
                   "/n/", "n",
