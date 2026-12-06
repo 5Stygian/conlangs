@@ -8,8 +8,8 @@ export interface CollapseButtonProps {
 
 export default function CollapseButton(props: CollapseButtonProps) {
   const buttonText: string = props.isCollapsed ?
-    `Uncollapse` :
-    `Collapse`;
+    "Uncollapse" :
+    "Collapse";
 
   function handleCollapse() {
     const e = document.getElementById(props.eid);
