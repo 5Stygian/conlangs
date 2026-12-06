@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "sass-watch": "sass --watch ./src/app/styles:./src/app/styles"
   },
   "dependencies": {
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sass": "^1.108.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
@@ -21,5 +23,8 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "sass@1.108.2": true
   }
 }
