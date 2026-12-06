@@ -64,6 +64,7 @@ table {
     transition: $transition-1;
 
     &:hover {
+      font-weight: bold;
       transition: $transition-1;
       filter: $filter-1;
     }
