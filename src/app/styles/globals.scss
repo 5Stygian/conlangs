@@ -55,29 +55,35 @@ p {
 table {
   border-collapse: collapse;
   margin: 1rem 0;
+}
 
-  th, td {
-    padding: 4px 10px;
-    border: 2px solid #4d4d4d;
-    text-align: center;
-    vertical-align: middle;
+th, td,
+button {
+  padding: 4px 10px;
+  border: 2px solid #4d4d4d;
+  text-align: center;
+  vertical-align: middle;
+  transition: $transition-1;
+
+  &:hover {
     transition: $transition-1;
-
-    &:hover {
-      font-weight: bold;
-      transition: $transition-1;
-      filter: $filter-1;
-    }
+    filter: $filter-1;
   }
+}
 
-  th {
-    background-color: #343434;
-  }
+button:hover {
+  cursor: pointer;
+}
 
-  td {
-    background-color: #292929;
-    white-space: pre;
-  }
+th,
+button {
+  color: $foreground;
+  background-color: #343434;
+}
+
+td {
+  background-color: #292929;
+  white-space: pre;
 }
 
 ul {
