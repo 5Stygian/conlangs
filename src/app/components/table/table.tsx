@@ -68,7 +68,6 @@ export default function Table(props: TableProps) {
         isCollapsed={isCollapsed}
         setCollapsed={setCollapsed}
         eid={tid}
-        title={props.title?.title}
       />
       <table id={tid}>
         <tbody>

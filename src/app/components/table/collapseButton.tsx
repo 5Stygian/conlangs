@@ -4,14 +4,12 @@ export interface CollapseButtonProps {
   isCollapsed: boolean;
   setCollapsed: Dispatch<SetStateAction<boolean>>;
   eid: string;
-  title?: string;
 }
 
 export default function CollapseButton(props: CollapseButtonProps) {
-  const title: string = props.title ? ` - ${props.title}` : "";
   const buttonText: string = props.isCollapsed ?
-    `Uncollapse${title}` :
-    `Collapse${title}`;
+    `Uncollapse` :
+    `Collapse`;
 
   function handleCollapse() {
     const e = document.getElementById(props.eid);
