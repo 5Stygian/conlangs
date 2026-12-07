@@ -54,8 +54,24 @@ export default function Page() {
           level: 1,
           title: "Vowels"
         }}
-        headers={[]}
-        content={[]}
+        headers={[            "Front", "Back"]}
+        content={["Close"   , "i"    , "u",
+                  "Open-Mid", "ɛ"    , "",
+                  "Open"    , ""     , "ɒ"
+
+        ]}
+      />
+      <Table
+        title={{
+          level: 2,
+          title: "Romanizations"
+        }}
+        headers={["IPA", "Romanization"]}
+        content={["/i/", "i",
+                  "/u/", "u",
+                  "/ɛ/", "e",
+                  "/ɒ/", "o"
+        ]}
       />
     </Content>
   );

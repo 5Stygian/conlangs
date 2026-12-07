@@ -11,7 +11,8 @@ export interface TableProps {
   firstColumnIsHeader?: boolean;
   title?: {
     level: HeaderLevel,
-    title: string
+    title: string,
+    className?: string
   };
   collapse?: "all" | "head" | "body"
 }
@@ -30,7 +31,7 @@ export default function Table(props: TableProps) {
         level: props.title.level,
         content: props.title.title,
         properties: {
-          className: "duxtable-title"
+          className: `duxtable-title ${props.title.className}`
         }
       });
     })() :
