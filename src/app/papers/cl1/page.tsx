@@ -1,9 +1,8 @@
-import Content from "@/app/components/content/content";
 import Table from "@/app/components/table/table";
 
 export default function Page() {
   return (
-    <Content>
+    <>
       <Table 
         firstColumnIsHeader={true}
         title={{
@@ -73,6 +72,6 @@ export default function Page() {
                   "/ɒ/", "o"
         ]}
       />
-    </Content>
+    </>
   );
 }
