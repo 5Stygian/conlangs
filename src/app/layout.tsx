@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Content from "./components/content/content";
 import type { Metadata } from "next";
 
 import "./styles/globals.css";
@@ -17,7 +18,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>Conlangs</span>
           </Link>
         </nav>
-        {children}
+        <Content>
+          {children}
+        </Content>
       </body>
     </html>
   );
