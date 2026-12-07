@@ -40,11 +40,20 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: #0f9de4;
 
   &:hover {
     text-decoration: underline;
+    filter: hue-rotate(90deg);
+  }
+
+  &:visited {
+    filter: $filter-1;
+  }
+
+  &:active {
+    filter: hue-rotate(180deg);
   }
 }
 
@@ -95,9 +104,13 @@ ul {
 }
 
 #content {
-  width: 60%;
+  width: 65%;
   margin: 0 auto;
   padding-top: 1.5rem;
+}
+
+#license {
+  font-size: 14px;
 }
 
 #topbar {
@@ -113,6 +126,7 @@ ul {
 
   #to-home {
     font-size: 2rem;
+    color: $foreground;
   }
 }
 

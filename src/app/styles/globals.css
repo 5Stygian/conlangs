@@ -30,11 +30,18 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: #0f9de4;
 }
 a:hover {
   text-decoration: underline;
+  filter: hue-rotate(90deg);
+}
+a:visited {
+  filter: brightness(145%) saturate(110%) hue-rotate(-15deg);
+}
+a:active {
+  filter: hue-rotate(180deg);
 }
 
 p {
@@ -83,9 +90,13 @@ ul > li::before {
 }
 
 #content {
-  width: 60%;
+  width: 65%;
   margin: 0 auto;
   padding-top: 1.5rem;
+}
+
+#license {
+  font-size: 14px;
 }
 
 #topbar {
@@ -100,6 +111,7 @@ ul > li::before {
 }
 #topbar #to-home {
   font-size: 2rem;
+  color: #ebebeb;
 }
 
 .duxtable {
