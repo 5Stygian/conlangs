@@ -48,12 +48,12 @@ a {
     filter: hue-rotate(90deg);
   }
 
-  &:visited {
-    filter: $filter-1;
-  }
-
   &:active {
     filter: hue-rotate(180deg);
+  }
+
+  &:visited {
+    filter: $filter-1;
   }
 }
 
@@ -111,6 +111,7 @@ ul {
 
 #license {
   font-size: 14px;
+  margin: auto;
 }
 
 #topbar {

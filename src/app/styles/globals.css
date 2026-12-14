@@ -37,11 +37,11 @@ a:hover {
   text-decoration: underline;
   filter: hue-rotate(90deg);
 }
-a:visited {
-  filter: brightness(145%) saturate(110%) hue-rotate(-15deg);
-}
 a:active {
   filter: hue-rotate(180deg);
+}
+a:visited {
+  filter: brightness(145%) saturate(110%) hue-rotate(-15deg);
 }
 
 p {
@@ -92,11 +92,12 @@ ul > li::before {
 #content {
   width: 65%;
   margin: 0 auto;
-  padding-top: 1.5rem;
+  padding: 1.5rem 0;
 }
 
 #license {
   font-size: 14px;
+  margin: auto;
 }
 
 #topbar {

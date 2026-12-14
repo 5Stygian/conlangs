@@ -11,7 +11,7 @@ export default function Content(props: ContentProps) {
         {props.children}
       </main>
       <span id="license">
-        Unless otherwise noted, the contents of this page are licensed 
+        Unless otherwise stated, the contents of this page are licensed 
         under the{"  "}
         <Link 
           href="https://creativecommons.org/licenses/by/4.0/legalcode"
