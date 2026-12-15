@@ -114,7 +114,7 @@ ul {
 #license {
   font-size: 0.7em;
   margin: 0 auto;
-  padding: 0.5em 0;
+  padding: 0.5em;
 }
 
 #topbar {
@@ -145,17 +145,21 @@ ul {
   border-top: 4px solid #292929;
   border-bottom: 4px solid #292929;
 
-  & > header {
+  & > .dux-header {
     margin-bottom: 0;
+  }
+
+  .duxsegment-title {
+    font-size: 2.5em;
+  }
+
+  .duxsegment-body {
+    margin: 3em 0;
   }
 }
 
-.duxsegment-title {
-  font-size: 2.5em;
-}
-
 .duxtable {
-  margin: 1.2em 0;
+  margin: 1.5em 0;
 }
 
 .dux-header {
@@ -163,7 +167,7 @@ ul {
   margin-bottom: 1.2em;
 
   .dux-title {
-    margin-right: 1em;
+    flex-grow: 1;
   }
 }
 
@@ -187,7 +191,22 @@ ul {
 
   #topbar {
     #to-home {
-      font-size: 2.25em;
+      font-size: 2em;
+    }
+  }
+}
+
+@media only screen and (max-width: 430px) {
+  #content {
+    width: 90%;
+    font-size: 14px;
+  }
+
+  #topbar {
+    padding: 0.5em 1em;
+
+    #to-home {
+      font-size: 1.8em;
     }
   }
 }

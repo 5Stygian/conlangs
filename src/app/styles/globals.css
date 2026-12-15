@@ -99,7 +99,7 @@ ul > li::before {
 #license {
   font-size: 0.7em;
   margin: 0 auto;
-  padding: 0.5em 0;
+  padding: 0.5em;
 }
 
 #topbar {
@@ -124,16 +124,18 @@ ul > li::before {
   border-top: 4px solid #292929;
   border-bottom: 4px solid #292929;
 }
-.duxsegment > header {
+.duxsegment > .dux-header {
   margin-bottom: 0;
 }
-
-.duxsegment-title {
+.duxsegment .duxsegment-title {
   font-size: 2.5em;
+}
+.duxsegment .duxsegment-body {
+  margin: 3em 0;
 }
 
 .duxtable {
-  margin: 1.2em 0;
+  margin: 1.5em 0;
 }
 
 .dux-header {
@@ -141,7 +143,7 @@ ul > li::before {
   margin-bottom: 1.2em;
 }
 .dux-header .dux-title {
-  margin-right: 1em;
+  flex-grow: 1;
 }
 
 .dux-collapse-button {
@@ -157,7 +159,19 @@ ul > li::before {
     font-size: 17px;
   }
   #topbar #to-home {
-    font-size: 2.25em;
+    font-size: 2em;
+  }
+}
+@media only screen and (max-width: 430px) {
+  #content {
+    width: 90%;
+    font-size: 14px;
+  }
+  #topbar {
+    padding: 0.5em 1em;
+  }
+  #topbar #to-home {
+    font-size: 1.8em;
   }
 }
 

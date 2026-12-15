@@ -1,7 +1,8 @@
 "use client";
 
-import { JSX, useEffect, useState } from "react";
+import { JSX, Suspense, useEffect, useState } from "react";
 import DuxHeader from "./header";
+import SuspenseFallback from "../misc/suspenseFallback";
 
 export interface SegmentProps {
   title?: string;
@@ -19,16 +20,18 @@ export default function Segment(props: SegmentProps) {
   useEffect((): void => setId(`duxsegment-${crypto.randomUUID()}`), []);
 
   return (
-    <section className="duxsegment">
-      <DuxHeader
-        title={displayTitle}
-        isCollapsed={isCollapsed}
-        setCollapsed={setCollapsed}
-        eid={id}
-      />
-      <div id={id} className="duxsegment-body">
-        {props.children}
-      </div>
-    </section>
+    <Suspense fallback={<SuspenseFallback />}>
+      <section className="duxsegment">
+        <DuxHeader
+          title={displayTitle}
+          isCollapsed={isCollapsed}
+          setCollapsed={setCollapsed}
+          eid={id}
+        />
+        <div id={id} className="duxsegment-body">
+          {props.children}
+        </div>
+      </section>
+    </Suspense>
   );
 }
