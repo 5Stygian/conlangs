@@ -6,7 +6,8 @@ export const conlangNames: Record<string, ConlangName> = {
   cl1: "CL1"
 }
 
-export const conlangSymbolTable = {
+/** clst stands for `Conlang Symbol Table` in case you forget */
+export const clst = {
   CL1: {
     getIPAOf: (phrase: string): string => convertPhraseToIPA("CL1", phrase),
     mapping: {
