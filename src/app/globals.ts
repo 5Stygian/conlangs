@@ -10,7 +10,7 @@ export const conlangNames: Record<string, ConlangName> = {
 export const clst = {
   CL1: {
     getIPAOf: (phrase: string): string => convertPhraseToIPA("CL1", phrase),
-    getIPAWordPairOf(phrase: string): [string, string] => [convertPhraseToIPA("CL1", phrase), phrase],
+    getIPAWordPairOf: (phrase: string): [string, string] => [convertPhraseToIPA("CL1", phrase), phrase],
     mapping: {
       alphabet: {
         ipa:          ["/ɒ/", "/b/", "/p/", "/k/", "/d/", "/t/", "/ɛ/", "/m/", "/n/", "/u/", "/ɸ/", "/β/", "/s/", "/z/", "/ɕ/", "/ʑ/", "/ʨ/", "/ʥ/", "/i/", "/ɹ/", "/r/", "/j/", "/l̪/", "/w/"],
