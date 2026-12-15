@@ -1,77 +1,68 @@
-import Table from "@/app/components/table/table";
+import Segment from "@/app/components/dux/segment";
+import Table from "@/app/components/dux/table";
+import { conlangSymbolTable, zipArray } from "@/app/globals";
 
 export default function Page() {
   return (
     <>
-      <Table 
-        firstColumnIsHeader={true}
-        title={{
-          level: 1,
-          title: "Consonants"
-        }}
-        headers={[                       "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
-        content={["Nasal"              , "m"       , ""      , "n"       , ""       , "",
-                  "Plosive"            , "p\tb"    , ""      , "t\td"    , ""       , "k",
-                  "Affricate"          , ""        , ""      , ""        , "ʨ\tʥ"   , "",
-                  "Fricative"          , "ɸ\tβ"    , ""      , "s\tz"    , "ɕ\tʑ"   , "",
-                  "Approximant"        , ""        , "w"     , "ɹ"       , "j"      , "",
-                  "Lateral Approximant", ""        , ""      , "l̪"       , ""       , "",
-                  "Trill"              , ""        , ""      , "r"       , ""       , "",
-        ]}
-      />
-      <Table
-        title={{
-          level: 2,
-          title: "Romanizations"
-        }}
-        headers={["IPA", "Romanization"]}
-        content={["/m/", "m",
-                  "/n/", "n",
-                  "/p/", "p",
-                  "/b/", "b",
-                  "/t/", "t",
-                  "/d/", "d",
-                  "/k/", "k",
-                  "/ʨ/", "ch",
-                  "/ʥ/", "dj",
-                  "/ɸ/", "f",
-                  "/β/", "v",
-                  "/s/", "s",
-                  "/z/", "z",
-                  "/ɕ/", "sh",
-                  "/ʑ/", "zj",
-                  "/w/", "w",
-                  "/ɹ/", "r",
-                  "/j/", "y",
-                  "/l̪/", "l",
-                  "/r/", "rr"
-        ]}
-      />
-      <Table
-        firstColumnIsHeader={true}
-        title={{
-          level: 1,
-          title: "Vowels"
-        }}
-        headers={[            "Front", "Back"]}
-        content={["Close"   , "i"    , "u",
-                  "Open-Mid", "ɛ"    , "",
-                  "Open"    , ""     , "ɒ"
-
-        ]}
-      />
-      <Table
-        title={{
-          level: 2,
-          title: "Romanizations"
-        }}
-        headers={["IPA", "Romanization"]}
-        content={["/i/", "i",
-                  "/u/", "u",
-                  "/ɛ/", "e",
-                  "/ɒ/", "o"
-        ]}
-      />
+      <Segment
+        title="Sounds"
+      >
+        <Table 
+          firstColumnIsHeader={true}
+          title={{
+            level: 1,
+            title: "Consonants"
+          }}
+          headers={[                       "Bilabial", "Labial", "Alveolar", "Palatal", "Velar"]}
+          content={["Nasal"              , "m"       , ""      , "n"       , ""       , "",
+                    "Plosive"            , "p\tb"    , ""      , "t\td"    , ""       , "k",
+                    "Affricate"          , ""        , ""      , ""        , "ʨ\tʥ" , "",
+                    "Fricative"          , "ɸ\tβ"    , ""      , "s\tz"    , "ɕ\tʑ"   , "",
+                    "Approximant"        , ""        , "w"     , "ɹ"       , "j"      , "",
+                    "Lateral Approximant", ""        , ""      , "l̪"       , ""       , "",
+                    "Trill"              , ""        , ""      , "r"       , ""       , "",
+          ]}
+        />
+        <Table
+          title={{
+            level: 2,
+            title: "Romanizations"
+          }}
+          headers={["IPA", "Romanization"]}
+          content={
+            zipArray(
+              conlangSymbolTable.CL1.mapping.consonants.ipa, 
+              conlangSymbolTable.CL1.mapping.consonants.romanization
+            )
+          }
+        />
+        <Table
+          firstColumnIsHeader={true}
+          title={{
+            level: 1,
+            title: "Vowels"
+          }}
+          headers={[            "Front", "Back"]}
+          content={["Close"   , "i"    , "u",
+                    "Open-Mid", "ɛ"    , "",
+                    "Open"    , ""     , "ɒ"
+          ]}
+        />
+        <Table
+          title={{
+            level: 2,
+            title: "Romanizations"
+          }}
+          headers={["IPA", "Romanization"]}
+          content={
+            zipArray(
+              conlangSymbolTable.CL1.mapping.vowels.ipa, 
+              conlangSymbolTable.CL1.mapping.vowels.romanization
+            )
+          }
+        />
+      </Segment>
     </>
   );
 }

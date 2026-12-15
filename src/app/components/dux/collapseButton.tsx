@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
 
 export interface CollapseButtonProps {
   isCollapsed: boolean;
@@ -11,7 +11,17 @@ export default function CollapseButton(props: CollapseButtonProps) {
     "Uncollapse" :
     "Collapse";
 
-  function handleCollapse() {
+  useEffect((): void => {
+    const e = document.getElementById(props.eid);
+    
+    if (e !== null) {
+      props.isCollapsed         ?
+        e.style.display = "none":
+        e.style.display = ""    ;
+    }
+  }, []);
+
+  function handleCollapse(): void {
     const e = document.getElementById(props.eid);
     
     if (e !== null) {
@@ -24,7 +34,7 @@ export default function CollapseButton(props: CollapseButtonProps) {
   }
 
   return (
-    <button onClick={handleCollapse} className="duxtable-collapse-button">
+    <button onClick={handleCollapse} className="dux-collapse-button">
       {buttonText}
     </button>
   );

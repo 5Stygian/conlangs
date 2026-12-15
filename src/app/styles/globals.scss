@@ -58,7 +58,7 @@ a {
 }
 
 p {
-  margin: 1.1rem 0;
+  margin: 1.1em 0;
 }
 
 table {
@@ -66,7 +66,7 @@ table {
 }
 
 th, td,
-button.duxtable-collapse-button {
+button.dux-collapse-button {
   padding: 4px 10px;
   border: 2px solid #4d4d4d;
   text-align: center;
@@ -80,7 +80,7 @@ button.duxtable-collapse-button {
 }
 
 th,
-button.duxtable-collapse-button {
+button.dux-collapse-button {
   background-color: #343434;
 }
 
@@ -96,6 +96,7 @@ ul {
   & > li::marker {
     content: "";
   }
+
   & > li::before {
     content: "-";
     font-weight: bold;
@@ -106,11 +107,12 @@ ul {
 #content {
   width: 65%;
   margin: 0 auto;
-  padding: 1.5rem 0;
+  padding: 1.5em 0;
+  font-size: 22px;
 }
 
 #license {
-  font-size: 14px;
+  font-size: 18px;
   margin: auto;
 }
 
@@ -118,7 +120,7 @@ ul {
   position: sticky;
   top: 0;
   background-color: #141414;
-  padding: 0.5rem 1.5rem;
+  padding: 0.5em 1.5em;
   
   & > * {
     width: fit-content;
@@ -126,28 +128,48 @@ ul {
   }
 
   #to-home {
-    font-size: 2rem;
+    font-size: 3em;
     color: $foreground;
   }
 }
 
+/////////////////////////////
+/// DUX STUFF             ///
+/////////////////////////////
+
+.duxsegment {
+  margin: 1.2em 0;
+  padding: 1.2em 0;
+  border-top: 4px solid #292929;
+  border-bottom: 4px solid #292929;
+
+  & > header {
+    margin-bottom: 0;
+  }
+}
+
+.duxsegment-title {
+  font-size: 2.5em;
+}
+
 .duxtable {
-  margin: 1.2rem 0;
+  margin: 1.2em 0;
+}
 
-  .duxtable-header {
-    display: flex;
-    margin-bottom: 1.2rem;
+.dux-header {
+  display: flex;
+  margin-bottom: 1.2em;
 
-    .duxtable-title {
-      margin-right: 1.5rem;
-    }
+  .dux-title {
+    margin-right: 1em;
+  }
+}
 
-    button.duxtable-collapse-button {
-      color: $foreground;
+.dux-collapse-button {
+  color: $foreground;
+  font-size: 16px;
 
-      &:hover {
-        cursor: pointer;
-      }
-    }
+  &:hover {
+    cursor: pointer;
   }
 }
