@@ -10,19 +10,18 @@ export const conlangNames: Record<string, ConlangName> = {
 export const clst = {
   CL1: {
     getIPAOf: (phrase: string): string => convertPhraseToIPA("CL1", phrase),
-    getIPAWordPairOf: (phrase: string): [string, string] => [convertPhraseToIPA("CL1", phrase), phrase],
     mapping: {
       alphabet: {
-        ipa:          ["/ɒ/", "/b/", "/p/", "/k/", "/d/", "/t/", "/ɛ/", "/m/", "/n/", "/u/", "/ɸ/", "/β/", "/s/", "/z/", "/ɕ/", "/ʑ/", "/ʨ/", "/ʥ/", "/i/", "/ɹ/", "/r/", "/j/", "/l̪/", "/w/"],
-        romanization: ["a"  , "b"  , "p" ,  "k"  , "d"  , "t"  , "e"  , "m"  , "n"  , "u"  , "f"  , "v"  , "s"  , "z"  , "sh" , "zj" , "ch"  , "dj"  , "i"  , "r"  , "rr" , "y"  , "l"  , "w"  ]  // TODO
+        ipa:          ["[ɒ]", "[b]", "[p]", "[k]", "[d]", "[t]", "[ɛ]", "[m]", "[n]", "[u]", "[ɸ]", "[β]", "[s]", "[z]", "[ɕ]", "[ʑ]", "[ʨ]", "[ʥ]", "[i]", "[ɹ]", "[r]", "[j]", "[l̪]", "[w]"],
+        romanization: ["a"  , "b"  , "p" ,  "k"  , "d"  , "t"  , "e"  , "m"  , "n"  , "u"  , "f"  , "v"  , "s"  , "z"  , "sh" , "zj" , "ch" , "dj" , "i"  , "r"  , "rr" , "j"  , "l"  , "w"  ]  // TODO
       },
       consonants: {
-        ipa:          ["/m/", "/n/", "/p/", "/b/", "/t/", "/d/", "/k/", "/ʨ/", "/ʥ/", "/ɸ/", "/β/", "/s/", "/z/", "/ɕ/", "/ʑ/", "/w/", "/ɹ/", "/j/", "/l̪/", "/r/"],
-        romanization: ["m"  , "n"  , "p"  , "b"  , "t"  , "d"  , "k"  , "ch"  , "dj"  , "f"  , "v"  , "s"  , "z"  , "sh ", "zj ", "w  ", "r"  , "y"  , "l  ", "rr" ]
+        ipa:          ["[m]", "[n]", "[p]", "[b]", "[t]", "[d]", "[k]", "[ʨ]", "[ʥ]", "[ɸ]", "[β]", "[s]", "[z]", "[ɕ]", "[ʑ]", "[w]", "[ɹ]", "[j]", "[l̪]", "[r]"],
+        romanization: ["m"  , "n"  , "p"  , "b"  , "t"  , "d"  , "k"  , "ch" , "dj" , "f"  , "v"  , "s"  , "z"  , "sh ", "zj ", "w  ", "r"  , "j"  , "l"  , "rr" ]
       },
       vowels: {
-        ipa:          ["/i/", "/u/", "/ɛ/", "/ɒ/"],
-        romanization: ["i"  , "u"  , "e"  , "o"  ]
+        ipa:          ["[i]", "[u]", "[ɛ]", "[ɒ]"],
+        romanization: ["i"  , "u"  , "e"  , "a"  ]
       }
     }
   }

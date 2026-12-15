@@ -18,10 +18,10 @@ export default function convertPhraseToIPA(clName: ConlangName, phrase: string):
     }
 
     // w readability??
-    const ipa: string | undefined = clst[clName].mapping.alphabet.ipa[clst[clName].mapping.alphabet.romanization.indexOf(str)].replace(/\//g, "");
+    const ipa: string | undefined = clst[clName].mapping.alphabet.ipa[clst[clName].mapping.alphabet.romanization.indexOf(str)];
 
     out += ipa ?
-      ipa :
+      ipa.replace(/[\[\]]/g, "") :
       str === " " ?
         " " :
         "";
@@ -29,6 +29,5 @@ export default function convertPhraseToIPA(clName: ConlangName, phrase: string):
 
   out += "]";
 
-  console.log(out);
   return out;
 }

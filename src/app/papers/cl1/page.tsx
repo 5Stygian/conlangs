@@ -71,9 +71,9 @@ export default function Page() {
             title: "Personal Pronouns"
           }}
           headers={[                 "IPA", "Romanization"]}
-          content={["First Person" , clst.CL1.getIPAWordPairOf("ro"),
-                    "Second Person", clst.CL1.getIPAWordPairOf(""),
-                    "Third Person" , clst.CL1.getIPAWordPairOf("")
+          content={["First Person" , clst.CL1.getIPAOf("ra"), "ra",
+                    "Second Person", clst.CL1.getIPAOf("ja"), "ja",
+                    "Third Person" , clst.CL1.getIPAOf("sa"), "sa",
           ]}
         />
       </Segment>

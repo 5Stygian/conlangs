@@ -147,6 +147,7 @@ ul {
 
   & > .dux-header {
     margin-bottom: 0;
+    width: 85%;
   }
 
   .duxsegment-title {
@@ -164,7 +165,7 @@ ul {
 
 .dux-header {
   display: flex;
-  margin-bottom: 1.2em;
+  margin: 0 auto 1.2em;
 
   .dux-title {
     flex-grow: 1;
@@ -196,7 +197,7 @@ ul {
   }
 }
 
-@media only screen and (max-width: 430px) {
+@media only screen and (max-width: 555px) {
   #content {
     width: 90%;
     font-size: 14px;
@@ -207,6 +208,12 @@ ul {
 
     #to-home {
       font-size: 1.8em;
+    }
+  }
+
+  .duxsegment {
+    & > .dux-header {
+      width: 100%;
     }
   }
 }
