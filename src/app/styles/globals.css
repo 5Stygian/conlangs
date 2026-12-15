@@ -24,6 +24,7 @@ body {
   flex-direction: column;
   color: #ebebeb;
   background: #181818;
+  font-size: 22px;
   font-family: "Times New Roman", Times, serif, monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -93,12 +94,12 @@ ul > li::before {
   width: 65%;
   margin: 0 auto;
   padding: 1.5em 0;
-  font-size: 22px;
 }
 
 #license {
-  font-size: 18px;
-  margin: auto;
+  font-size: 0.7em;
+  margin: 0 auto;
+  padding: 0.5em 0;
 }
 
 #topbar {
@@ -106,6 +107,7 @@ ul > li::before {
   top: 0;
   background-color: #141414;
   padding: 0.5em 1.5em;
+  z-index: 9001;
 }
 #topbar > * {
   width: fit-content;
@@ -144,10 +146,19 @@ ul > li::before {
 
 .dux-collapse-button {
   color: #ebebeb;
-  font-size: 16px;
+  font-size: 0.9em;
 }
 .dux-collapse-button:hover {
   cursor: pointer;
+}
+
+@media only screen and (max-width: 1368px) {
+  #content {
+    font-size: 17px;
+  }
+  #topbar #to-home {
+    font-size: 2.25em;
+  }
 }
 
 /*# sourceMappingURL=globals.css.map */

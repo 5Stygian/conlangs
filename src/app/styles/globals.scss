@@ -34,6 +34,7 @@ body {
   flex-direction: column;
   color: $foreground;
   background: $background;
+  font-size: 22px;
   font-family: 'Times New Roman', Times, serif, monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -108,12 +109,12 @@ ul {
   width: 65%;
   margin: 0 auto;
   padding: 1.5em 0;
-  font-size: 22px;
 }
 
 #license {
-  font-size: 18px;
-  margin: auto;
+  font-size: 0.7em;
+  margin: 0 auto;
+  padding: 0.5em 0;
 }
 
 #topbar {
@@ -121,6 +122,7 @@ ul {
   top: 0;
   background-color: #141414;
   padding: 0.5em 1.5em;
+  z-index: 9001;
   
   & > * {
     width: fit-content;
@@ -167,9 +169,25 @@ ul {
 
 .dux-collapse-button {
   color: $foreground;
-  font-size: 16px;
+  font-size: 0.9em;
 
   &:hover {
     cursor: pointer;
+  }
+}
+
+/////////////////////////////
+/// ICKY RESPONSIVE HELL  ///
+/////////////////////////////
+
+@media only screen and (max-width: 1368px) {
+  #content {
+    font-size: 17px;
+  }
+
+  #topbar {
+    #to-home {
+      font-size: 2.25em;
+    }
   }
 }
