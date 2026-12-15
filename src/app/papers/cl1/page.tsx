@@ -1,6 +1,6 @@
 import Segment from "@/app/components/dux/segment";
 import Table from "@/app/components/dux/table";
-import { conlangSymbolTable, zipArray } from "@/app/globals";
+import { clst, zipArray } from "@/app/globals";
 
 export default function Page() {
   return (
@@ -32,8 +32,8 @@ export default function Page() {
           headers={["IPA", "Romanization"]}
           content={
             zipArray(
-              conlangSymbolTable.CL1.mapping.consonants.ipa, 
-              conlangSymbolTable.CL1.mapping.consonants.romanization
+              clst.CL1.mapping.consonants.ipa, 
+              clst.CL1.mapping.consonants.romanization
             )
           }
         />
@@ -57,10 +57,24 @@ export default function Page() {
           headers={["IPA", "Romanization"]}
           content={
             zipArray(
-              conlangSymbolTable.CL1.mapping.vowels.ipa, 
-              conlangSymbolTable.CL1.mapping.vowels.romanization
+              clst.CL1.mapping.vowels.ipa, 
+              clst.CL1.mapping.vowels.romanization
             )
           }
+        />
+      </Segment>
+      <Segment title="Pronouns">
+        <Table
+          firstColumnIsHeader={true}
+          title={{
+            level: 1,
+            title: "Personal Pronouns"
+          }}
+          headers={[                 "IPA", "Romanization"]}
+          content={["First Person" , clst.CL1.getIPAWordPairOf("ro"),
+                    "Second Person", clst.CL1.getIPAWordPairOf(""),
+                    "Third Person" , clst.CL1.getIPAWordPairOf("")
+          ]}
         />
       </Segment>
     </>
