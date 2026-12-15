@@ -1,7 +1,6 @@
 import { ConlangName, conlangSymbolTable } from "../globals";
 
 export default function convertPhraseToIPA(clName: ConlangName, phrase: string): string {
-  let inter: string = "";
   let out: string = "[";
 
   for (let i: number = 0; i < phrase.length; i++) {
@@ -19,17 +18,16 @@ export default function convertPhraseToIPA(clName: ConlangName, phrase: string):
     }
 
     // w readability??
-    const ipa: string | undefined = conlangSymbolTable[clName].mapping.alphabet.ipa[conlangSymbolTable[clName].mapping.alphabet.romanization.indexOf(str)];
+    const ipa: string | undefined = conlangSymbolTable[clName].mapping.alphabet.ipa[conlangSymbolTable[clName].mapping.alphabet.romanization.indexOf(str)].replace(/\//g, "");
 
-    inter += str === " " ?
-      " " :
-      ipa ?
-        ipa :
-        ""  ;
+    out += ipa ?
+      ipa :
+      str === " " ?
+        " " :
+        "";
   }
 
-  inter += "]";
-  inter.split("/").map((it) => out += it)
+  out += "]";
 
   console.log(out);
   return out;
