@@ -1,4 +1,4 @@
-import { ConlangName, conlangSymbolTable } from "../globals";
+import { ConlangName, clst } from "../globals";
 
 export default function convertPhraseToIPA(clName: ConlangName, phrase: string): string {
   let out: string = "[";
@@ -18,7 +18,7 @@ export default function convertPhraseToIPA(clName: ConlangName, phrase: string):
     }
 
     // w readability??
-    const ipa: string | undefined = conlangSymbolTable[clName].mapping.alphabet.ipa[conlangSymbolTable[clName].mapping.alphabet.romanization.indexOf(str)].replace(/\//g, "");
+    const ipa: string | undefined = clst[clName].mapping.alphabet.ipa[clst[clName].mapping.alphabet.romanization.indexOf(str)].replace(/\//g, "");
 
     out += ipa ?
       ipa :
